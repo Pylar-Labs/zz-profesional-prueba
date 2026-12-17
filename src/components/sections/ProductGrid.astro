@@ -46,7 +46,10 @@ if (groupByCategory) {
     </div>
 
     {
-      sections.map(({ category, items }) => (
+      sections.map(({ category, items }) => {
+        // Con categoría (h3) los productos son h4; sin ella cuelgan directamente del h2.
+        const Item = groupByCategory && category ? "h4" : "h3";
+        return (
         <div class="mb-12 last:mb-0">
           {groupByCategory && category && (
             <h3 class="mb-6 text-xl font-semibold text-foreground border-b border-border pb-3">
@@ -65,7 +68,7 @@ if (groupByCategory) {
                   />
                 </div>
                 <div class="flex flex-1 flex-col p-5">
-                  <h4 class="mb-1 text-base font-semibold text-foreground">{product.name}</h4>
+                  <Item class="mb-1 text-base font-semibold text-foreground">{product.name}</Item>
                   <p class="mb-4 flex-1 text-sm text-muted-foreground">{product.description}</p>
                   <div class="flex items-center justify-between gap-3">
                     {showPrice && product.price !== undefined && (
@@ -91,7 +94,8 @@ if (groupByCategory) {
             ))}
           </div>
         </div>
-      ))
+        );
+      })
     }
   </div>
 </section>

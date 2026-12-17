@@ -4,6 +4,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { fill } from "@/content/ui-text";
 
 const { contact, name, ui, booking } = siteConfig;
+// En su página propia el título de la sección es el h1 y los subtítulos bajan un nivel.
+const { asPage = false } = Astro.props as { asPage?: boolean };
+const H = asPage ? "h1" : "h2";
+const Sub = asPage ? "h2" : "h3";
+const formData = JSON.stringify({ number: contact.whatsapp, greeting: fill(ui.message.general, { name }), labels: { name: ui.form.name, email: ui.form.email, subject: ui.form.subject, message: ui.form.message } });
 // Mapa de Google sin clave a partir de la dirección; sin dirección no hay mapa.
 const mapSrc = contact.address ? `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed` : undefined;
 const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill(ui.message.general, { name }))}`;
@@ -12,7 +17,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
 <section id="contacto" class="py-24 bg-muted/30">
   <div class="container mx-auto max-w-6xl px-4">
     <div class="mb-12 text-center">
-      <h2 class="text-4xl font-bold tracking-tight text-foreground break-words">{siteConfig.sections.contact.title}</h2>
+      <H class="text-4xl font-bold tracking-tight text-foreground break-words">{siteConfig.sections.contact.title}</H>
       {siteConfig.sections.contact.subtitle && (
         <p class="mt-4 text-lg text-muted-foreground break-words">{siteConfig.sections.contact.subtitle}</p>
       )}
@@ -21,15 +26,15 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
     <div class="grid gap-10 lg:grid-cols-2">
       <!-- Formulario -->
       <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
-        <h3 class="mb-6 text-xl font-semibold text-foreground">{ui.form.title}</h3>
-        <form class="space-y-4">
+        <Sub class="mb-6 text-xl font-semibold text-foreground">{ui.form.title}</Sub>
+        <form id="contact-form" class="space-y-4" data-wa={formData}>
           <div class="grid gap-4 sm:grid-cols-2">
             <div>
               <label class="mb-1.5 block text-sm font-medium text-foreground" for="nombre">
                 {ui.form.name}
               </label>
               <input
-                id="nombre"
+                id="nombre" name="name"
                 type="text"
                 placeholder={ui.form.namePlaceholder}
                 class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -40,7 +45,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
                 {ui.form.email}
               </label>
               <input
-                id="email"
+                id="email" name="email"
                 type="email"
                 placeholder={ui.form.emailPlaceholder}
                 class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -52,7 +57,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
               {ui.form.subject}
             </label>
             <input
-              id="asunto"
+              id="asunto" name="subject"
               type="text"
               placeholder={ui.form.subjectPlaceholder}
               class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -63,13 +68,13 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
               {ui.form.message}
             </label>
             <textarea
-              id="mensaje"
+              id="mensaje" name="message"
               rows={5}
               placeholder={ui.form.messagePlaceholder}
               class="w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </div>
-          <a href={waLink} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: "lg" }) + " w-full"}>
+          <a id="contact-submit" href={waLink} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: "lg" }) + " w-full"}>
             {ui.form.submit}
           </a>
         </form>
@@ -78,7 +83,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
       <!-- Info de contacto -->
       <div class="flex flex-col gap-6">
         <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
-          <h3 class="mb-6 text-xl font-semibold text-foreground">{ui.info.title}</h3>
+          <Sub class="mb-6 text-xl font-semibold text-foreground">{ui.info.title}</Sub>
           <ul class="space-y-4">
             {contact.phone && (
             <li class="flex items-start gap-3">
@@ -164,3 +169,17 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
     </div>
   </div>
 </section>
+
+<script>
+  // Excepción al "sin JS de cliente": sin él el formulario no puede llevar lo escrito a WhatsApp; sin JS queda el enlace genérico.
+  import { buildFormMessage } from "@/lib/whatsapp-form";
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  document.querySelector("#contact-submit")?.addEventListener("click", (event) => {
+    if (!form?.dataset.wa) return;
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const { number, greeting, labels } = JSON.parse(form.dataset.wa);
+    const values = Object.fromEntries(new FormData(form)) as Record<"name" | "email" | "subject" | "message", string>;
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(buildFormMessage(greeting, labels, values))}`, "_blank", "noopener");
+  });
+</script>

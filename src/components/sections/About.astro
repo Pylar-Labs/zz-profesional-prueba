@@ -3,6 +3,10 @@ import { siteConfig } from "@/content/site.config";
 
 // Sin `about` no se monta nada.
 const { about, ui } = siteConfig;
+// En su página propia el título de la sección es el h1 y los subtítulos bajan un nivel.
+const { asPage = false } = Astro.props as { asPage?: boolean };
+const H = asPage ? "h1" : "h2";
+const Sub = asPage ? "h2" : "h3";
 
 // Las cifras salen solo de los datos: sin cifras no hay tarjeta (ni sus cuadrados decorativos).
 const stats = about?.stats ?? [];
@@ -46,11 +50,11 @@ const singleOther = otherStats.length === 1;
 {about && (
 <section id="sobre-mi" class="py-24 bg-muted/30">
   <div class="container mx-auto max-w-6xl px-4">
-    <div class:list={["grid gap-12", hasStats && "lg:grid-cols-2 lg:items-center"]}>
+    <div class:list={["grid gap-12", hasStats && "lg:grid-cols-2 lg:items-start"]}>
       <div>
-        <h2 class="mb-6 text-4xl font-bold tracking-tight text-foreground">
+        <H class="mb-6 text-4xl font-bold tracking-tight text-foreground">
           {about.title}
-        </h2>
+        </H>
         <p class="mb-8 text-lg leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
           {about.body}
         </p>
@@ -58,7 +62,7 @@ const singleOther = otherStats.length === 1;
           <div class="mb-8 space-y-8">
             {timelines.map((block) => (
               <div>
-                <h3 class="mb-4 text-xl font-semibold text-foreground">{block.title}</h3>
+                <Sub class="mb-4 text-xl font-semibold text-foreground">{block.title}</Sub>
                 <ul class="space-y-4 border-l-2 border-primary/30 pl-4">
                   {block.items.map((item) => (
                     <li>
@@ -87,7 +91,7 @@ const singleOther = otherStats.length === 1;
       </div>
 
       {hasStats && (
-        <div class="relative">
+        <div class="relative lg:sticky lg:top-24">
           {/* Sin overflow-hidden: así el alto mínimo automático hace crecer el recuadro cuando el contenido no cabe en el cuadrado. */}
           <div class="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-accent/40 flex items-center justify-center">
             <div class="text-center p-8">

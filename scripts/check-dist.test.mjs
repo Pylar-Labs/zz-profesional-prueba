@@ -13,8 +13,9 @@ const WA = "5491100000000";
 const temp = [];
 
 // Una página mínima y válida en español: lang, enlace wa.me y el cuerpo que se pida.
+// Lleva un h1 salvo que el cuerpo ya traiga uno.
 const page = (body = "", wa = WA) =>
-  `<html lang="es"><head></head><body>${body}<a href="https://wa.me/${wa}?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>`;
+  `<html lang="es"><head></head><body>${/<h1/.test(body) ? "" : "<h1>t</h1>"}${body}<a href="https://wa.me/${wa}?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>`;
 
 // pages: { "": html, "servicios": html }; data: contenido de site.data.json.
 function run(pages, data = {}) {
@@ -93,5 +94,36 @@ describe("check-dist: varias páginas", () => {
     const r = run({ "": page(""), "sobre-mi": page('<section id="sobre-mi"><p>x</p></section>') }, { pages: { about: true } });
     assert.equal(r.code, 1);
     assert.match(r.out, /sobre-mi/);
+  });
+});
+
+describe("check-dist: encabezados", () => {
+  it("una página sin h1 falla", () => {
+    const r = run({ "": '<html lang="es"><body><a href="https://wa.me/5491100000000?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>' });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /h1/);
+  });
+  it("una página con dos h1 falla", () => {
+    const r = run({ "": page("<h1>a</h1><h1>b</h1>") });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /h1/);
+  });
+  it("un salto de h2 a h4 falla", () => {
+    const r = run({ "": page("<h2>a</h2><h4>b</h4>") });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /h4/);
+  });
+  it("h1, h2, h3 y vuelta a h2 pasa", () => {
+    assert.equal(run({ "": page("<h2>a</h2><h3>b</h3><h2>c</h2>") }).code, 0);
+  });
+});
+
+describe("mensaje de WhatsApp del formulario", () => {
+  const labels = { name: "Nombre", email: "Email", subject: "Asunto", message: "Mensaje" };
+  const greeting = "Hola Dra., quiero hacer una consulta";
+  it("incluye los campos escritos, con su etiqueta, y omite los vacíos", async () => {
+    const { buildFormMessage } = await import("../src/lib/whatsapp-form.ts");
+    const text = buildFormMessage(greeting, labels, { name: " Ana ", email: "", subject: "Turno", message: "Hola $& {details}" });
+    assert.equal(text, "Hola Dra., quiero hacer una consulta\n\nNombre: Ana\nAsunto: Turno\nMensaje: Hola $& {details}");
   });
 });

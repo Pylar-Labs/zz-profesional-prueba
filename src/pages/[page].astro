@@ -15,7 +15,7 @@ const { key } = Astro.props as { key: OwnPage };
 ---
 
 <Layout current={key}>
-  {key === "about" && <About />}
-  {key === "services" && <Services />}
-  {key === "contact" && <Contact />}
+  {key === "about" && <About asPage />}
+  {key === "services" && <Services asPage />}
+  {key === "contact" && <Contact asPage />}
 </Layout>

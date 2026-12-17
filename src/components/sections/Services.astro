@@ -2,12 +2,17 @@
 import { siteConfig } from "@/content/site.config";
 import { renderIcon } from "@/lib/icons";
 import type { IconName } from "@/lib/icons";
+
+// En su página propia el título de la sección es el h1 y los subtítulos bajan un nivel.
+const { asPage = false } = Astro.props as { asPage?: boolean };
+const H = asPage ? "h1" : "h2";
+const Sub = asPage ? "h2" : "h3";
 ---
 
 <section id="servicios" class="py-24 bg-background">
   <div class="container mx-auto max-w-6xl px-4">
     <div class="mb-12 text-center">
-      <h2 class="text-4xl font-bold tracking-tight text-foreground break-words">{siteConfig.sections.services.title}</h2>
+      <H class="text-4xl font-bold tracking-tight text-foreground break-words">{siteConfig.sections.services.title}</H>
       {siteConfig.sections.services.subtitle && (
         <p class="mt-4 text-lg text-muted-foreground break-words">{siteConfig.sections.services.subtitle}</p>
       )}
@@ -21,7 +26,7 @@ import type { IconName } from "@/lib/icons";
               class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"
               set:html={renderIcon(service.icon as IconName, 24)}
             />
-            <h3 class="mb-2 text-lg font-semibold text-foreground [overflow-wrap:anywhere]">{service.title}</h3>
+            <Sub class="mb-2 text-lg font-semibold text-foreground [overflow-wrap:anywhere]">{service.title}</Sub>
             <p class="whitespace-pre-line text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{service.description}</p>
           </div>
         ))

@@ -10,6 +10,7 @@
 //   4. Cada sección que se muestra tiene su título (h2); ninguna sección está en dos páginas.
 //   5. Cada página declara el idioma de los datos (`language`, `es` por defecto) y no muestra textos fijos
 //      ni mensajes de WhatsApp de otro idioma (spec 004).
+//   6. Cada página tiene exactamente un h1 y los encabezados no saltan niveles (h2 a h4).
 // Los datos se leen de SITE_DATA o, si no existe, de src/content/site.data.json.
 // Salida del proceso: 0 = sin problemas · 1 = hay problemas · 2 = no se pudo leer algún archivo.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -80,10 +81,13 @@ for (const [route, html] of pages) {
   }
 }
 
+const withoutScripts = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, " ");
+
 // 2) Todos los enlaces wa.me usan el WhatsApp de contacto, y cada página lleva el botón flotante.
 let waCount = 0;
 for (const [route, html] of pages) {
-  const waLinks = [...html.matchAll(/https:\/\/wa\.me\/([^?"'\s&<>]*)/g)].map((m) => m[1]);
+  // El script del formulario arma su enlace wa.me en tiempo de ejecución: solo cuentan los enlaces del HTML.
+  const waLinks = [...withoutScripts(html).matchAll(/https:\/\/wa\.me\/([^?"'\s&<>]*)/g)].map((m) => m[1]);
   waCount += waLinks.length;
   if (waLinks.length === 0) {
     problems.push(`[${route}] No se encontró ningún enlace wa.me (el botón flotante debe estar en cada página).`);
@@ -141,7 +145,7 @@ for (const id of SECTION_IDS) {
     const match = html.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>([\\s\\S]*?)</section>`));
     if (!match) continue;
     found.push(route);
-    if (!/<h2\b/.test(match[1])) problems.push(`[${route}] La sección "${id}" se muestra sin título (h2).`);
+    if (!/<h[12]\b/.test(match[1])) problems.push(`[${route}] La sección "${id}" se muestra sin título (h1 o h2).`);
   }
   if (found.length > 1) problems.push(`La sección "${id}" aparece en más de una página: ${found.join(", ")}.`);
 }
@@ -199,7 +203,7 @@ for (const [route, html] of pages) {
   }
 
   // 5c) Mensajes prellenados de WhatsApp: deben ser los del idioma de la web.
-  for (const raw of new Set([...html.matchAll(/https:\/\/wa\.me\/[^?"'\s<>]*\?text=([^"\s<>]*)/g)].map((m) => m[1]))) {
+  for (const raw of new Set([...withoutScripts(html).matchAll(/https:\/\/wa\.me\/[^?"'\s<>]*\?text=([^"\s<>]*)/g)].map((m) => m[1]))) {
     let text;
     try {
       text = decodeURIComponent(raw);
@@ -211,6 +215,16 @@ for (const [route, html] of pages) {
       problems.push(`[${route}] Un mensaje de WhatsApp no está en el idioma de la web ("${language}"): "${text.slice(0, 80)}".`);
     }
   }
+}
+
+// 6) Encabezados: un solo h1 por página y sin saltos de nivel hacia abajo (h1 -> h3).
+for (const [route, html] of pages) {
+  const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+  const h1s = levels.filter((l) => l === 1).length;
+  if (h1s !== 1) problems.push(`[${route}] La página tiene ${h1s} h1 y debe tener exactamente uno.`);
+  levels.forEach((level, i) => {
+    if (i > 0 && level > levels[i - 1] + 1) problems.push(`[${route}] Salto de encabezado: h${levels[i - 1]} seguido de h${level}.`);
+  });
 }
 
 if (problems.length > 0) {
