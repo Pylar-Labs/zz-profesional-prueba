@@ -1,6 +1,6 @@
 # ODD template-profesional
 Estado: hecho · Rama: master (Pylar-Labs/template-profesional, privado) · Entrega: ask-on-risk
-Siguiente paso: push de e2bca6a si la persona lo pide (CI verde solo en 77d2635); `/design` opcional.
+Siguiente paso: ninguno obligatorio; `/design` opcional. Push hecho: 7758952 en origin/master, CI run 50057267825 success (Node 22.23.4 y 24).
 
 ## Specs
 > Palabras exactas de la persona entre comillas.

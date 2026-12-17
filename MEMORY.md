@@ -2,11 +2,13 @@
 Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo que ya no aporte.
 
 ## Estado actual
-- Feature `odd/tasks/template-profesional.md` HECHA (T1-T4). Repo privado https://github.com/Pylar-Labs/template-profesional, rama `master`: 77d2635 (push, CI verde Node 22 y 24) y e2bca6a (T4 fixes de revisión Chrome, LOCAL sin push).
+- Feature `odd/tasks/template-profesional.md` HECHA (T1-T4). Repo privado https://github.com/Pylar-Labs/template-profesional, rama `master`: 77d2635, e2bca6a (T4 fixes de revisión Chrome) y 7758952 (docs), todos en GitHub; CI verde Node 22 y 24 en 7758952.
 - T4: formulario de contacto arma el wa.me con los campos (`src/lib/whatsapp-form.ts`, script mínimo; sin JS queda el enlace genérico); 1 h1 por página (`asPage`) comprobado por `check-dist`; pie `pb-24` por el flotante; tarjeta de cifras sticky.
 - Contrato propio 1.0 (`site.schema.ts`): `specialty` obligatorio, `hero.photo` opcional (alt obligatorio), `about` opcional con `education`/`experience` (≤8), servicios hasta 1500 caracteres, `booking.calcomUrl` (https, `cal.com` o `*.cal.com`, sin puerto), `pages` {services, about, contact} (ausente = una sola página). Anclas `#servicios`, `#sobre-mi`, `#contacto` = ID lógico; `src/lib/pages.ts` las traduce a `/servicios`, `/sobre-mi`, `/contacto`.
-- UI: `src/layouts/Layout.astro` compartido, `src/pages/[page].astro` genera solo las páginas activadas; mapa = iframe Google Maps sin clave desde `contact.address`; botón «Reservar turno» si hay `booking`.
+- UI: `src/layouts/Layout.astro` compartido, la ruta dinámica de `src/pages/` (parámetro `page`) genera solo las páginas activadas; mapa = iframe Google Maps sin clave desde `contact.address`; botón «Reservar turno» si hay `booking`.
 - Comandos verdes al cierre: test:schema 929, test:typecheck 14, check-dist.test 11; builds demo/min/max(+en/pt) + check-dist. Demo: kinesióloga ficticia (Lic. Camila Rivas, «Calle Ficticia 123 (demo)», redes `.example`).
+
+- 2026-12-17: astro 7.4.12→7.5.2, @astrojs/react 7.1.10, vite 8.4.4 (avisos de seguridad 2 dic arreglados en 7.4.14). Verde: test:schema 929, typecheck 14, verify:ci 16 variantes, dist demo igual en contenido. Commit 7125c5d en rama `chore/astro-7.5`, PR #1 abierto (CI verde Node 22/24, sin merge). `npm audit`: 4 moderadas en `css-what` (fix = --force, mayor; no aplicado). template-landing igual: rama `chore/astro-7.5`, d87a447 (deps) + 1f36ea2 (tope test de pares 30→60 s), PR #16 (CI verde, sin merge); allí quedan cambios ajenos sin commitear en `.claude/`, `guard.mjs`, etc.
 
 ## Decisiones (y por qué)
 - Sin lint/formato, igual que la landing: no divergir ni sumar dependencias.
@@ -21,6 +23,6 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - GateGuard pide hechos antes del primer Write/Edit de cada archivo; auto mode bloqueó `git log`/`git diff` en la landing (reescritos a `rtk git`).
 
 ## Próximos pasos
-- Persona: decidir push de e2bca6a; `/design` opcional (no hay `docs/design.md`).
+- `/design` opcional (no hay `docs/design.md`).
 - Para textos propios del formulario hay que actualizar `site-i18n.test.mjs` (fija 32 textos en es). La URL demo de Cal.com da 404 (inevitable con datos ficticios).
 - Conocidos bajos: `https://cal.com/?x=1` y U+200B pasan la validación; `contacto@ejemplo-max.com` en fixtures max; `check-dist.test` no está en `test:schema`; sin comprobar clic en menú de escritorio, consola en todas las páginas ni saltos de línea de servicios en pantalla; la foto de la demo es un placeholder.
