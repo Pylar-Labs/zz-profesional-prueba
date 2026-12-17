@@ -2,7 +2,7 @@
 Template base de Pylar Labs para profesionales independientes (médico, abogado, contador, kinesiólogo, etc.), en cualquier plan. Es un clon de `template-landing`: el servicio web de la agencia lo usa para generar la web de cada cliente cambiando solo datos y paleta.
 
 ## Stack y estructura
-- Stack: Astro 7.4 · React 19 · Tailwind 4.3 · shadcn/ui · TypeScript · Node ≥ 22.23.4 (heredado de `template-landing`)
+- Stack: Astro 7.5 · React 19 · Tailwind 4.3 · shadcn/ui · TypeScript · Node ≥ 22.23.4 (heredado de `template-landing`)
 - `src/content/site.data.json` datos del sitio (lo que escribe el generador) · `src/content/site.schema.ts` esquema y validación · `src/content/site.config.ts` cargador
 - `src/` código · `scripts/` validación, comprobadores y tests (no hay carpeta `tests/`) · `docs/` constitución y contrato generado · `odd/tasks/<feature>.md` documento de feature (solo trabajo grande)
 - `MEMORY.md` memoria entre sesiones (y espejo del documento de feature si no hay Engram)
