@@ -1,0 +1,21 @@
+---
+// Páginas propias (/servicios, /sobre-mi, /contacto): solo se generan las que activa `pages`.
+import Layout from "@/layouts/Layout.astro";
+import About from "@/components/sections/About.astro";
+import Services from "@/components/sections/Services.astro";
+import Contact from "@/components/sections/Contact.astro";
+import { ownPages, PAGE_SLUGS } from "@/lib/pages";
+import type { OwnPage } from "@/lib/pages";
+
+export function getStaticPaths() {
+  return ownPages.map((key) => ({ params: { page: PAGE_SLUGS[key] }, props: { key } }));
+}
+
+const { key } = Astro.props as { key: OwnPage };
+---
+
+<Layout current={key}>
+  {key === "about" && <About />}
+  {key === "services" && <Services />}
+  {key === "contact" && <Contact />}
+</Layout>

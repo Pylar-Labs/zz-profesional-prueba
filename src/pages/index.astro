@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import About from "@/components/sections/About.astro";
+import Services from "@/components/sections/Services.astro";
+import Testimonials from "@/components/sections/Testimonials.astro";
+import ProductGrid from "@/components/sections/ProductGrid.astro";
+import Contact from "@/components/sections/Contact.astro";
+import { onHome } from "@/lib/pages";
+---
+
+<Layout current="home">
+  <Hero />
+  {onHome("about") && <About />}
+  {onHome("services") && <Services />}
+  <ProductGrid />
+  <Testimonials />
+  {onHome("contact") && <Contact />}
+</Layout>

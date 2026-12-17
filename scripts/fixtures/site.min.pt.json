@@ -1,0 +1,26 @@
+{
+  "language": "pt",
+  "name": "Lic. Camila Rivas",
+  "specialty": "Kinesiología deportiva y traumatológica",
+  "tagline": "Recuperación con seguimiento personalizado",
+  "description": "Kinesióloga en Jujuy: rehabilitación de lesiones, kinesiología deportiva y tratamiento del dolor, con un plan a medida de cada persona.",
+  "hero": {
+    "headline": "Volvé a moverte sin dolor",
+    "subheadline": "Evaluación completa, un plan a tu medida y seguimiento en cada sesión.",
+    "ctaPrimary": {
+      "label": "Pedir un turno",
+      "href": "#contacto"
+    }
+  },
+  "contact": {
+    "whatsapp": "5493885550142",
+    "email": "consultas@camilarivas.example"
+  },
+  "services": [
+    {
+      "icon": "Leaf",
+      "title": "Rehabilitación de lesiones",
+      "description": "Recuperación después de esguinces, roturas o cirugías, con ejercicios guiados."
+    }
+  ]
+}

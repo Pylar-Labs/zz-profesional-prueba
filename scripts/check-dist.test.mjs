@@ -1,0 +1,97 @@
+// Tests de scripts/check-dist.mjs con builds falsos (carpeta temporal indicada con DIST_DIR).
+// Uso: node --test scripts/check-dist.test.mjs
+import { describe, it, after } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT = fileURLToPath(new URL("./check-dist.mjs", import.meta.url));
+const WA = "5491100000000";
+const temp = [];
+
+// Una página mínima y válida en español: lang, enlace wa.me y el cuerpo que se pida.
+const page = (body = "", wa = WA) =>
+  `<html lang="es"><head></head><body>${body}<a href="https://wa.me/${wa}?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>`;
+
+// pages: { "": html, "servicios": html }; data: contenido de site.data.json.
+function run(pages, data = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "check-dist-"));
+  temp.push(dir);
+  for (const [slug, html] of Object.entries(pages)) {
+    mkdirSync(join(dir, "dist", slug), { recursive: true });
+    writeFileSync(join(dir, "dist", slug, "index.html"), html);
+  }
+  const dataPath = join(dir, "data.json");
+  writeFileSync(dataPath, JSON.stringify({ contact: { whatsapp: WA }, name: "Dra. Ejemplo", ...data }));
+  const result = spawnSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", SCRIPT], {
+    env: { ...process.env, DIST_DIR: join(dir, "dist"), SITE_DATA: dataPath },
+    encoding: "utf8",
+  });
+  return { code: result.status, out: `${result.stdout}${result.stderr}` };
+}
+
+after(() => temp.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+
+describe("check-dist: una sola página (comportamiento previo)", () => {
+  it("una web sin problemas pasa", () => {
+    const r = run({ "": page('<section id="inicio"><h2>x</h2></section><a href="#inicio">i</a>') });
+    assert.equal(r.code, 0, r.out);
+  });
+  it("un ancla sin destino falla", () => {
+    const r = run({ "": page('<a href="#nada">x</a>') });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /#nada/);
+  });
+  it("un wa.me con otro número falla", () => {
+    assert.equal(run({ "": page("", "5491199999999") }).code, 1);
+  });
+});
+
+describe("check-dist: varias páginas", () => {
+  const withPages = { pages: { services: true } };
+  const servicios = page('<section id="servicios"><h2>S</h2></section>');
+
+  it("un enlace a una página que no se generó falla", () => {
+    const r = run({ "": page('<a href="/servicios">s</a>') });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /\/servicios/);
+  });
+  it("enlaces que cruzan de una página a otra con destino pasan", () => {
+    const r = run(
+      {
+        "": page('<section id="inicio"></section><a href="/servicios#servicios">s</a><a href="/servicios">t</a>'),
+        servicios: page('<section id="servicios"><h2>S</h2></section><a href="/#inicio">h</a>'),
+      },
+      withPages,
+    );
+    assert.equal(r.code, 0, r.out);
+  });
+  it("un enlace entre páginas cuyo id no existe falla", () => {
+    const r = run({ "": page('<a href="/servicios#otro">s</a>'), servicios }, withPages);
+    assert.equal(r.code, 1);
+    assert.match(r.out, /otro/);
+  });
+  it("una página activada en los datos que no se generó falla", () => {
+    assert.equal(run({ "": page("") }, withPages).code, 1);
+  });
+  it("una página generada que los datos no activan falla", () => {
+    assert.equal(run({ "": page(""), servicios }).code, 1);
+  });
+  it("un wa.me con otro número en la segunda página falla", () => {
+    const r = run({ "": page(""), servicios: page('<section id="servicios"><h2>S</h2></section>', "5491199999999") }, withPages);
+    assert.equal(r.code, 1);
+  });
+  it("un texto fijo de otro idioma en la segunda página falla", () => {
+    const r = run({ "": page(""), servicios: page('<section id="servicios"><h2>S</h2><button aria-label="Open menu"></button></section>') }, withPages);
+    assert.equal(r.code, 1);
+    assert.match(r.out, /Open menu/);
+  });
+  it("la sección sobre-mi sin título (h2) falla", () => {
+    const r = run({ "": page(""), "sobre-mi": page('<section id="sobre-mi"><p>x</p></section>') }, { pages: { about: true } });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /sobre-mi/);
+  });
+});

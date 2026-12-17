@@ -1,0 +1,173 @@
+{
+  "name": "Lic. Camila Rivas",
+  "specialty": "Kinesiología deportiva y traumatológica",
+  "tagline": "Recuperación con seguimiento personalizado",
+  "description": "Kinesióloga en Jujuy: rehabilitación de lesiones, kinesiología deportiva y tratamiento del dolor, con un plan a medida de cada persona.",
+  "hero": {
+    "headline": "Volvé a moverte sin dolor",
+    "subheadline": "Evaluación completa, un plan a tu medida y seguimiento en cada sesión. Atención en consultorio y a domicilio.",
+    "ctaPrimary": {
+      "label": "Pedir un turno",
+      "href": "#contacto"
+    },
+    "ctaSecondary": {
+      "label": "Ver servicios",
+      "href": "#servicios"
+    },
+    "photo": {
+      "src": "https://placehold.co/600x750/e8f5e9/2e7d32?text=Foto+profesional",
+      "alt": "Retrato de la Lic. Camila Rivas en su consultorio"
+    }
+  },
+  "about": {
+    "title": "Sobre mí",
+    "body": "Soy kinesióloga y acompaño a cada persona desde la primera evaluación hasta el alta, con objetivos claros y ejercicios que se pueden hacer en casa. Trabajo con deportistas amateurs, adultos mayores y personas en recuperación posquirúrgica.",
+    "highlights": [
+      "Plan a medida",
+      "Atención a domicilio",
+      "Seguimiento por WhatsApp"
+    ],
+    "stats": [
+      {
+        "value": "12+",
+        "label": "años de experiencia"
+      },
+      {
+        "value": "1500+",
+        "label": "pacientes atendidos"
+      }
+    ],
+    "education": [
+      {
+        "title": "Licenciatura en Kinesiología y Fisiatría",
+        "place": "Universidad Nacional (demo)",
+        "period": "2008-2013"
+      },
+      {
+        "title": "Posgrado en Kinesiología del Deporte",
+        "place": "Instituto de Salud (demo)",
+        "period": "2015"
+      },
+      {
+        "title": "Curso de terapia manual ortopédica",
+        "place": "Centro de Capacitación (demo)",
+        "period": "2018"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Kinesióloga del plantel de rugby",
+        "place": "Club Atlético (demo)",
+        "period": "2014-2020"
+      },
+      {
+        "title": "Kinesióloga en consultorio propio",
+        "place": "San Salvador de Jujuy",
+        "period": "2016-actualidad"
+      }
+    ]
+  },
+  "contact": {
+    "email": "consultas@camilarivas.example",
+    "phone": "+54 388 555-0142",
+    "address": "Calle Ficticia 123 (demo), San Salvador de Jujuy, Argentina",
+    "whatsapp": "5493885550142"
+  },
+  "booking": {
+    "calcomUrl": "https://cal.com/demo-ficticio-pylar/consulta"
+  },
+  "social": {
+    "instagram": "https://instagram.example/demo-camila-rivas",
+    "facebook": "https://facebook.example/demo-camila-rivas"
+  },
+  "services": [
+    {
+      "icon": "Leaf",
+      "title": "Rehabilitación de lesiones",
+      "description": "Recuperación después de esguinces, roturas fibrilares, tendinitis o cirugías (ligamento cruzado, menisco, hombro).\nComienzo con una evaluación completa del movimiento, la fuerza y el dolor, y armo un plan por etapas con objetivos que vas a poder medir sesión a sesión.\nIncluye ejercicios guiados, terapia manual y una rutina para hacer en casa."
+    },
+    {
+      "icon": "Star",
+      "title": "Kinesiología deportiva",
+      "description": "Prevención y tratamiento de lesiones para quienes entrenan, desde el running recreativo hasta el rugby o el fútbol.\nAnalizo tu gesto deportivo y tu carga de entrenamiento para corregir lo que te expone a lesionarte, y acompaño el regreso a la competencia con criterios claros de alta.\nTrabajo en coordinación con tu entrenador o preparador físico si lo necesitás."
+    },
+    {
+      "icon": "Truck",
+      "title": "Atención a domicilio",
+      "description": "Sesiones en tu casa para personas con movilidad reducida, adultos mayores o recuperación posquirúrgica reciente.\nLlevo el equipamiento necesario y adapto los ejercicios al espacio disponible. Coordinamos los horarios con la familia y te dejo indicaciones escritas para los días entre sesiones."
+    },
+    {
+      "icon": "MessageCircle",
+      "title": "Tratamiento del dolor lumbar y cervical",
+      "description": "Abordaje del dolor de espalda y cuello asociado a la postura, el trabajo de escritorio o el esfuerzo repetido.\nCombino terapia manual, ejercicio terapéutico y educación sobre ergonomía para que el alivio dure en el tiempo. La primera consulta dura 60 minutos e incluye un plan inicial."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Laura G.",
+      "role": "Paciente posquirúrgica",
+      "text": "Después de mi operación de rodilla Camila me guió paso a paso. A los tres meses volví a caminar sin bastón y sin miedo.",
+      "rating": 5
+    },
+    {
+      "name": "Martín P.",
+      "role": "Jugador de rugby",
+      "text": "Me ayudó a volver a jugar después de una lesión de hombro y a corregir lo que me hacía lesionarme. Muy profesional.",
+      "rating": 5
+    },
+    {
+      "name": "Estela R.",
+      "role": "Paciente a domicilio",
+      "text": "Mi mamá se recuperó en casa, con mucha paciencia y explicaciones claras para toda la familia.",
+      "rating": 5
+    }
+  ],
+  "products": [
+    {
+      "id": "rodillera-neoprene",
+      "name": "Rodillera de neoprene",
+      "price": 18500,
+      "description": "Soporte con apertura rotuliana para la fase de retorno al deporte. Talles S a XL.",
+      "image": "https://placehold.co/400x300/e8f5e9/2e7d32?text=Rodillera",
+      "category": "Ortopedia"
+    },
+    {
+      "id": "banda-elastica",
+      "name": "Banda elástica de resistencia",
+      "price": 6200,
+      "description": "Para los ejercicios del plan en casa. Resistencia media, 1,5 m.",
+      "image": "https://placehold.co/400x300/fff3e0/e65100?text=Banda+elastica",
+      "category": "Ejercicio"
+    },
+    {
+      "id": "pelota-masaje",
+      "name": "Pelota de liberación miofascial",
+      "price": 4800,
+      "description": "Para el automasaje de espalda y planta del pie entre sesiones.",
+      "image": "https://placehold.co/400x300/e8eaf6/283593?text=Pelota+de+masaje",
+      "category": "Ejercicio"
+    }
+  ],
+  "productGridConfig": {
+    "showPrice": true,
+    "ctaLabel": "Consultar por WhatsApp",
+    "groupByCategory": false
+  },
+  "sections": {
+    "services": {
+      "title": "Servicios",
+      "subtitle": "Cada tratamiento empieza con una evaluación completa"
+    },
+    "products": {
+      "title": "Productos recomendados",
+      "subtitle": "Los que uso y recomiendo a mis pacientes"
+    },
+    "testimonials": {
+      "title": "Lo que dicen mis pacientes"
+    },
+    "contact": {
+      "title": "Pedí tu turno",
+      "subtitle": "Escribime y coordinamos el día y el horario que mejor te quede."
+    }
+  }
+}
