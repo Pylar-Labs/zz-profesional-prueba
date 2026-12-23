@@ -2,8 +2,9 @@
 import "../styles/global.css";
 import { siteConfig } from "@/content/site.config";
 import WhatsAppFloat from "@/components/sections/WhatsAppFloat.astro";
-import { resolveHref } from "@/lib/pages";
+import { PAGE_SLUGS, resolveHref } from "@/lib/pages";
 import type { PageKey } from "@/lib/pages";
+import { jsonLd, pageMeta } from "@/lib/seo";
 
 interface Props {
   current: PageKey;
@@ -22,6 +23,7 @@ const navLinks = [
 ].map((link) => ({ ...link, href: resolveHref(link.href, current) }));
 const homeHref = resolveHref("#inicio", current);
 const contactHref = resolveHref("#contacto", current);
+const meta = pageMeta(siteConfig, current, current === "home" ? "/" : `/${PAGE_SLUGS[current]}`, Astro.site);
 ---
 
 <html lang={ui.htmlLang}>
@@ -32,7 +34,18 @@ const contactHref = resolveHref("#contacto", current);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={siteConfig.description} />
-    <title>{name}</title>
+    <title>{meta.title}</title>
+    {meta.url && <link rel="canonical" href={meta.url} />}
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={siteConfig.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={meta.locale} />
+    <meta property="og:site_name" content={name} />
+    {meta.url && <meta property="og:url" content={meta.url} />}
+    {meta.image && <meta property="og:image" content={meta.image.url} />}
+    {meta.image && <meta property="og:image:alt" content={meta.image.alt} />}
+    <meta name="twitter:card" content={meta.card} />
+    {current === "home" && <script is:inline type="application/ld+json" set:html={jsonLd(siteConfig, Astro.site)} />}
   </head>
 
   <body class="bg-background text-foreground antialiased">
