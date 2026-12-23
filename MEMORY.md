@@ -9,6 +9,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - Comandos verdes al cierre: test:schema 929, test:typecheck 14, check-dist.test 11; builds demo/min/max(+en/pt) + check-dist. Demo: kinesióloga ficticia (Lic. Camila Rivas, «Calle Ficticia 123 (demo)», redes `.example`).
 
 - 2026-12-17: astro 7.4.12→7.5.2, @astrojs/react 7.1.10, vite 8.4.4 (avisos de seguridad 2 dic arreglados en 7.4.14). Verde: test:schema 929, typecheck 14, verify:ci 16 variantes, dist demo igual en contenido. Commit 7125c5d en rama `chore/astro-7.5`, PR #1 abierto (CI verde Node 22/24, sin merge). `npm audit`: 4 moderadas en `css-what` (fix = --force, mayor; no aplicado). template-landing igual: rama `chore/astro-7.5`, d87a447 (deps) + 1f36ea2 (tope test de pares 30→60 s), PR #16 (CI verde, sin merge); allí quedan cambios ajenos sin commitear en `.claude/`, `guard.mjs`, etc.
+- SEO (rama `feature/seo`, sin push): lógica en `src/lib/seo.ts`; dominio solo de `VERCEL_PROJECT_PRODUCTION_URL` (`astro.config.mjs`), sin él no hay canonical/og:url y `sitemap.xml` sale sin URLs. Test `scripts/seo.test.mjs` (dentro de `test:schema`). Contrato sin cambios.
 
 ## Decisiones (y por qué)
 - Sin lint/formato, igual que la landing: no divergir ni sumar dependencias.

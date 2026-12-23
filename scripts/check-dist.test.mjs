@@ -14,17 +14,20 @@ const temp = [];
 
 // Una página mínima y válida en español: lang, enlace wa.me y el cuerpo que se pida.
 // Lleva un h1 salvo que el cuerpo ya traiga uno.
+const SEO_HEAD = '<meta property="og:title" content="t"><script type="application/ld+json">{"@type":"ProfessionalService"}</script>';
 const page = (body = "", wa = WA) =>
-  `<html lang="es"><head></head><body>${/<h1/.test(body) ? "" : "<h1>t</h1>"}${body}<a href="https://wa.me/${wa}?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>`;
+  `<html lang="es"><head>${SEO_HEAD}</head><body>${/<h1/.test(body) ? "" : "<h1>t</h1>"}${body}<a href="https://wa.me/${wa}?text=Hola%20Dra.%20Ejemplo%2C%20quiero%20hacer%20una%20consulta">w</a></body></html>`;
 
 // pages: { "": html, "servicios": html }; data: contenido de site.data.json.
-function run(pages, data = {}) {
+// files: robots.txt y sitemap.xml de dist.
+function run(pages, data = {}, files = { "robots.txt": "User-agent: *\n", "sitemap.xml": "<urlset></urlset>" }) {
   const dir = mkdtempSync(join(tmpdir(), "check-dist-"));
   temp.push(dir);
   for (const [slug, html] of Object.entries(pages)) {
     mkdirSync(join(dir, "dist", slug), { recursive: true });
     writeFileSync(join(dir, "dist", slug, "index.html"), html);
   }
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, "dist", name), text);
   const dataPath = join(dir, "data.json");
   writeFileSync(dataPath, JSON.stringify({ contact: { whatsapp: WA }, name: "Dra. Ejemplo", ...data }));
   const result = spawnSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", SCRIPT], {
@@ -48,6 +51,26 @@ describe("check-dist: una sola página (comportamiento previo)", () => {
   });
   it("un wa.me con otro número falla", () => {
     assert.equal(run({ "": page("", "5491199999999") }).code, 1);
+  });
+});
+
+describe("check-dist: SEO mínimo del inicio", () => {
+  const files = { "robots.txt": "Sitemap: https://ejemplo.com/sitemap.xml\n", "sitemap.xml": "<urlset></urlset>" };
+  const home = (host) => page().replace("<head>", `<head><link rel="canonical" href="https://${host}/">`);
+  const fails = (html, pattern, f) => {
+    const r = run({ "": html }, {}, f);
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, pattern);
+  };
+  it("exige og:title, JSON-LD, robots.txt, sitemap.xml y canonical del dominio del sitemap", () => {
+    assert.equal(run({ "": home("ejemplo.com") }, {}, files).code, 0);
+    fails(page().replace('property="og:title"', ""), /og:title/);
+    fails(page().replace(/<script type="application\/ld\+json">.*?<\/script>/, ""), /JSON-LD/);
+    fails(page().replace('{"@type"', '{@type'), /JSON-LD/);
+    fails(page(), /robots\.txt/, { "sitemap.xml": "" });
+    fails(page(), /sitemap\.xml/, { "robots.txt": "" });
+    fails(page(), /canonical/, files);
+    fails(home("otro.com"), /canonical/, files);
   });
 });
 
