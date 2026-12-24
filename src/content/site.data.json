@@ -1,173 +1,35 @@
 {
   "language": "es",
-  "name": "ZZ Prueba Planes",
+  "name": "ZZ Analítica",
   "specialty": "Especialidad de prueba",
   "tagline": "Eslogan de prueba",
-  "description": "Descripción ficticia para pruebas de planes.",
+  "description": "Descripción de prueba para el cliente ficticio ZZ Analítica.",
   "hero": {
     "headline": "Título de prueba",
-    "subheadline": "Subtítulo de prueba",
+    "subheadline": "Subtítulo de prueba.",
     "ctaPrimary": {
-      "label": "Contactanos",
+      "label": "Escribinos",
       "href": "#contacto"
     }
   },
   "contact": {
-    "whatsapp": "5493410000000",
-    "email": "hola@zz-prueba.example"
+    "whatsapp": "5491155550100",
+    "email": "prueba@example.com",
+    "phone": "1155550100"
   },
   "services": [
     {
       "icon": "Star",
-      "title": "Servicio de prueba ficticio",
-      "description": "Descripción ficticia de servicio de prueba."
-    }
-  ],
-  "products": [
-    {
-      "id": "producto-09",
-      "name": "Producto 09",
-      "description": "Descripción ficticia del producto de prueba 09.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-5b5c45b5-5037-4bf0-b027-83ce9b359453-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-14",
-      "name": "Producto 14",
-      "description": "Descripción ficticia del producto de prueba 14.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/0eea2858-3954-45bd-a00a-eb25999ec85b-925d836c-ad17-4ac5-a923-8b0a9efbeafa-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-16",
-      "name": "Producto 16",
-      "description": "Descripción ficticia del producto de prueba 16.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-4ed4acd8-5b63-45f8-9f78-ebebca67e6f4-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-19",
-      "name": "Producto 19",
-      "description": "Descripción ficticia del producto de prueba 19.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-85d8e797-d6c8-4c06-8a3a-24509c519933-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-13",
-      "name": "Producto 13",
-      "description": "Descripción ficticia del producto de prueba 13.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-e2c3a077-08ff-4c68-8b58-8aba854a4dec-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-08",
-      "name": "Producto 08",
-      "description": "Descripción ficticia del producto de prueba 08.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-8aa42b43-3a02-48d8-bd7b-fbefe5ed8639-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-17",
-      "name": "Producto 17",
-      "description": "Descripción ficticia del producto de prueba 17.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-e21f8687-c5ef-45e3-8e5f-997518975251-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-12",
-      "name": "Producto 12",
-      "description": "Descripción ficticia del producto de prueba 12.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-61e5e9c6-face-4b61-91ec-c66337eda3ac-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-11",
-      "name": "Producto 11",
-      "description": "Descripción ficticia del producto de prueba 11.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-5c2a8f1d-7467-4ecf-b86a-b4690a8dc590-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-05",
-      "name": "Producto 05",
-      "description": "Descripción ficticia del producto de prueba 05.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-1cc6eda8-5549-4ddc-bae1-cadd88b9ffeb-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-18",
-      "name": "Producto 18",
-      "description": "Descripción ficticia del producto de prueba 18.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-b986b0fe-1581-4189-968e-08c3338b3d02-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-20",
-      "name": "Producto 20",
-      "description": "Descripción ficticia del producto de prueba 20.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-6c19682e-7b43-47e9-b0d7-8299ca8d575b-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-04",
-      "name": "Producto 04",
-      "description": "Descripción ficticia del producto de prueba 04.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-cde63603-e7fa-4c19-bb27-bd1c4b6b80bd-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-15",
-      "name": "Producto 15",
-      "description": "Descripción ficticia del producto de prueba 15.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-8cb2a331-1317-4d79-a386-eeac92506c7c-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-03",
-      "name": "Producto 03",
-      "description": "Descripción ficticia del producto de prueba 03.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-ca39bd00-dbed-4076-863a-5ecfd756a065-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-10",
-      "name": "Producto 10",
-      "description": "Descripción ficticia del producto de prueba 10.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-60335d77-7a01-466a-8a62-5be1bd0d7a06-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-01",
-      "name": "Producto 01",
-      "description": "Descripción ficticia del producto de prueba 01.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/edb65ff9-b3a9-4017-b421-50338f3bc7c6-f7244960-e6f7-403e-8897-1587ecf9e3cf-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-07",
-      "name": "Producto 07",
-      "description": "Descripción ficticia del producto de prueba 07.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-2b8edf2c-18b2-4013-ab91-fe9eb607ded6-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-06",
-      "name": "Producto 06",
-      "description": "Descripción ficticia del producto de prueba 06.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-e4f096ee-be3d-445d-b81f-4865060910bc-producto-prueba.png",
-      "price": 1000
-    },
-    {
-      "id": "producto-02",
-      "name": "Producto 02",
-      "description": "Descripción ficticia del producto de prueba 02.",
-      "image": "https://eplnsjdvjawwijokoerk.supabase.co/storage/v1/object/public/images/af72cef2-a99c-4551-8141-c23d3ff6977a/catalogo/nuevo-7acf8f2a-e3ef-42e9-a0b8-a56edc0eeaab-producto-prueba.png",
-      "price": 1000
+      "title": "Servicio de prueba",
+      "description": "Descripción ficticia de prueba."
     }
   ],
   "productGridConfig": {
     "showPrice": true,
     "currency": "ARS",
     "groupByCategory": false
+  },
+  "analytics": {
+    "ga4Id": "G-7VYSX7P2CL"
   }
 }
