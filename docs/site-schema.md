@@ -2,7 +2,7 @@
 
 > Documento generado desde `src/content/site.schema.ts` con `npm run schema:export`. No se edita a mano.
 
-Versión del contrato: 1.0
+Versión del contrato: 1.1
 
 ## Cómo se entregan los datos
 
@@ -96,6 +96,9 @@ Los campos que no figuran en este documento se rechazan (`unrecognized_field`). 
 | `sections.contact` | objeto | No | Título y subtítulo de la sección de contacto (opcional). Si la sección no se muestra, no tiene efecto. |
 | `sections.contact.title` | texto | No | Título de la sección de contacto (opcional). Máximo 80 caracteres, una sola línea. Por defecto, según el idioma: "Contacto" (es), "Contact" (en), "Contato" (pt). |
 | `sections.contact.subtitle` | texto | No | Subtítulo de la sección de contacto (opcional). Máximo 200 caracteres, una sola línea. Sin subtítulo no se muestra ninguno. |
+| `analytics` | objeto | No | Medición de visitas (opcional). Con algún identificador la web muestra un aviso de cookies y solo carga Google Analytics o Meta Pixel si el visitante acepta. Vacío equivale a ausente. |
+| `analytics.ga4Id` | texto | No | Identificador de Google Analytics 4 (opcional): `G-` y de 4 a 20 letras mayúsculas o números. |
+| `analytics.metaPixelId` | texto | No | Identificador de Meta Pixel (opcional): solo dígitos, de 5 a 20. |
 
 ## Reglas entre campos
 
@@ -119,7 +122,7 @@ Estas reglas relacionan varios campos y no se pueden expresar en el JSON Schema.
 ```json
 {
   "ok": false,
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "errors": [
     { "path": "products[2].price", "code": "price_not_positive", "message": "…", "expected": ["…"] }
   ]
@@ -154,6 +157,7 @@ Estas reglas relacionan varios campos y no se pueden expresar en el JSON Schema.
 | `invalid_id` | Identificador de producto con caracteres no permitidos o fuera de 1 a 60. |
 | `invalid_url` | URL que no es http/https completa, con espacios, con credenciales o de más de 2000 caracteres. |
 | `invalid_calcom_url` | URL de Cal.com que no es `https://cal.com/...` ni `https://<subdominio>.cal.com/...` con ruta, o que lleva puerto, usuario, contraseña, espacios, barra invertida, caracteres de control o bidi, ruta vacía o que empieza por `//`, o de más de 2000 caracteres. |
+| `invalid_analytics_id` | Identificador de analítica con formato inválido: `ga4Id` es `G-` y de 4 a 20 letras mayúsculas o números; `metaPixelId`, solo dígitos, de 5 a 20. |
 | `invalid_anchor` | Ancla interna con formato inválido (minúsculas, números y guiones). |
 | `missing_contact_method` | Falta un email o un teléfono además del WhatsApp. |
 | `duplicate_id` | Identificador de producto repetido. |
@@ -163,6 +167,10 @@ Estas reglas relacionan varios campos y no se pueden expresar en el JSON Schema.
 | `invalid_value` | Valor no válido por otra razón. |
 
 ## Registro de cambios
+
+### 1.1
+
+- Nuevo campo opcional `analytics`: `ga4Id` (Google Analytics 4) y `metaPixelId` (Meta Pixel), cada uno opcional y con formato estricto (`invalid_analytics_id`). Con alguno de los dos la web muestra el aviso de cookies y no carga nada de Google ni de Meta hasta que el visitante acepta. Sin el campo, o vacío, la web no cambia. Los datos 1.0 siguen siendo válidos.
 
 ### 1.0
 

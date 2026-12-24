@@ -137,6 +137,10 @@
   "booking": {
     "calcomUrl": "https://cal.com/demo-ficticio-pylar/consulta-de-treinta-minutos"
   },
+  "analytics": {
+    "ga4Id": "G-AAAAAAAAAAAAAAAAAAAA",
+    "metaPixelId": "11111111111111111111"
+  },
   "pages": {
     "services": true,
     "about": true,

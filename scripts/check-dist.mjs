@@ -11,6 +11,7 @@
 //   5. Cada página declara el idioma de los datos (`language`, `es` por defecto) y no muestra textos fijos
 //      ni mensajes de WhatsApp de otro idioma (spec 004).
 //   6. Cada página tiene exactamente un h1 y los encabezados no saltan niveles (h2 a h4).
+//   8. Con `analytics` cada página lleva el aviso de cookies y nada de Google ni Meta se carga solo; sin él, no hay rastro.
 // Los datos se leen de SITE_DATA o, si no existe, de src/content/site.data.json.
 // Salida del proceso: 0 = sin problemas · 1 = hay problemas · 2 = no se pudo leer algún archivo.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -249,6 +250,21 @@ if (sitemapUrl) {
   if (!URL.canParse(canonical) || new URL(canonical).origin !== new URL(sitemapUrl).origin) {
     problems.push(`robots.txt enlaza ${sitemapUrl} y el canonical del inicio es "${canonical}": deben tener el mismo dominio.`);
   }
+}
+
+// 8) Analítica (`analytics`): con ella, cada página lleva el aviso y nada de Google ni de Meta se carga antes de
+// aceptar; sin ella, no queda rastro.
+const hasAnalytics = Boolean(data.analytics?.ga4Id || data.analytics?.metaPixelId);
+const AUTO_LOADED = /<(?:script|link|img|iframe|source|video|audio|embed|object)\b[^>]*\s(?:src|srcset|href|data)="[^"]*(?:googletagmanager\.com|facebook\.(?:net|com))/i;
+const TRACE = /data-cookie-|cookie-consent|googletagmanager\.com|connect\.facebook\.net/;
+for (const [route, html] of pages) {
+  if (!hasAnalytics) {
+    if (TRACE.test(html)) problems.push(`[${route}] La web sin analítica tiene restos del aviso de cookies o de la carga de scripts.`);
+    continue;
+  }
+  if (!/<section\b[^>]*\sdata-cookie-consent\b/.test(html)) problems.push(`[${route}] Falta el aviso de cookies.`);
+  if (!/<button\b[^>]*\sdata-cookie-preferences\b/.test(html)) problems.push(`[${route}] Falta el botón de preferencias de cookies del pie.`);
+  if (AUTO_LOADED.test(html)) problems.push(`[${route}] Una etiqueta carga algo de Google o de Meta antes de aceptar.`);
 }
 
 if (problems.length > 0) {

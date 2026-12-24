@@ -277,14 +277,14 @@ describe("RF-15, RF-16: errores y campos no previstos", () => {
 
 // ---------- RF-18, RF-21: contrato 2.1 y compatibilidad con 2.0 ----------
 describe("RF-18, RF-21: versión 2.1 y datos 2.0", () => {
-  it("la versión del contrato es 1.0", () => {
-    assert.equal(schema.SCHEMA_VERSION, "1.0");
-    assert.equal(validateSite(MIN()).schemaVersion, "1.0");
+  it("la versión del contrato es 1.1", () => {
+    assert.equal(schema.SCHEMA_VERSION, "1.1");
+    assert.equal(validateSite(MIN()).schemaVersion, "1.1");
   });
-  it("el registro de cambios abre con la 1.0 y nombra la base 2.3 de la landing", () => {
-    assert.equal(schema.CHANGELOG[0].version, "1.0");
+  it("el registro de cambios abre con la 1.1 y nombra la base 2.3 de la landing", () => {
+    assert.equal(schema.CHANGELOG[0].version, "1.1");
     assert.ok(schema.CHANGELOG[0].changes.length >= 1);
-    assert.ok(schema.CHANGELOG[0].changes.some((c) => c.includes("2.3")), "la entrada 1.0 nombra la base 2.3");
+    assert.ok(schema.CHANGELOG.at(-1).changes.some((c) => c.includes("2.3")), "la entrada 1.0 nombra la base 2.3");
   });
   it("datos del contrato 2.0 (sin campos nuevos) siguen siendo válidos", () => {
     assertValid(MIN(), "min");
@@ -331,9 +331,9 @@ describe("RF-19: documentación de los campos nuevos", () => {
     assert.ok(!j.required.includes("sections"), "sections es opcional");
     assert.ok(!j.properties.about.required.includes("stats"), "about.stats es opcional");
   });
-  it("el Markdown declara 1.0 y lista cada campo nuevo con su valor por defecto", () => {
+  it("el Markdown declara 1.1 y lista cada campo nuevo con su valor por defecto", () => {
     const md = doc("site-schema.md");
-    assert.ok(md.includes("Versión del contrato: 1.0"));
+    assert.ok(md.includes("Versión del contrato: 1.1"));
     assert.ok(md.includes("about.stats[]"));
     for (const section of SECTIONS) {
       assert.ok(md.includes(`sections.${section}.title`), `falta sections.${section}.title`);

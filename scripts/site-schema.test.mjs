@@ -337,7 +337,7 @@ describe("RF-7: texto legible y estructura equivalentes", () => {
   it("el informe es JSON puro", () => {
     const r = validateSite(delPath(full(), "name"));
     assert.deepEqual(JSON.parse(JSON.stringify(r)), r);
-    assert.equal(r.schemaVersion, "1.0");
+    assert.equal(r.schemaVersion, "1.1");
   });
   it("formatReport() lista cada error con su ruta, código y mensaje", () => {
     let d = delPath(full(), "name");
@@ -350,7 +350,7 @@ describe("RF-7: texto legible y estructura equivalentes", () => {
       assert.ok(text.includes(e.code), `el texto debe incluir el código ${e.code}`);
       assert.ok(text.includes(e.message), `el texto debe incluir el mensaje de ${e.path}`);
     }
-    assert.match(text, /1\.0/);
+    assert.match(text, /1\.1/);
   });
   it("formatReport() de datos válidos lo indica", () => {
     assert.match(schema.formatReport(validateSite(full())), /v[aá]lidos/);
@@ -938,7 +938,7 @@ describe("RF-35, RF-36: documentación generada desde el esquema", () => {
   it("el Markdown declara la versión, el registro de cambios y que los datos no llevan versión", () => {
     const md = committed("site-schema.md");
     assert.ok(md.includes(`Versión del contrato: ${schema.SCHEMA_VERSION}`));
-    assert.equal(schema.SCHEMA_VERSION, "1.0");
+    assert.equal(schema.SCHEMA_VERSION, "1.1");
     for (const entry of schema.CHANGELOG) {
       assert.ok(md.includes(`### ${entry.version}`), `falta la versión ${entry.version} en el registro de cambios`);
       for (const change of entry.changes) assert.ok(md.includes(change), `falta el cambio: ${change}`);
@@ -1024,7 +1024,7 @@ describe("spec 012: fixtures de cifras (1, 2 y 3 cifras, de largo normal y en lo
 });
 
 // ---------- Contrato 1.0 del template profesional (S3 a S12, D2 a D4) ----------
-describe("contrato 1.0: profesional independiente", () => {
+describe("contrato 1.1: profesional independiente", () => {
   const pro = () =>
     mutate(full(), (d) => {
       d.specialty = "Kinesiología deportiva";
@@ -1186,9 +1186,9 @@ describe("contrato 1.0: profesional independiente", () => {
       for (const key of ["about", "booking", "pages"]) assert.equal(min[key], undefined, key);
       assert.equal(min.hero.photo, undefined);
     });
-    it("la documentación generada trae los campos nuevos y la versión 1.0", () => {
+    it("la documentación generada trae los campos nuevos y la versión 1.1", () => {
       const md = readFileSync(fileURLToPath(new URL("../docs/site-schema.md", import.meta.url)), "utf8");
-      for (const text of ["Versión del contrato: 1.0", "`specialty`", "`hero.photo`", "`about.education[]`", "`about.experience[]`", "`booking.calcomUrl`", "`pages.about`", "invalid_calcom_url"]) {
+      for (const text of ["Versión del contrato: 1.1", "`specialty`", "`hero.photo`", "`about.education[]`", "`about.experience[]`", "`booking.calcomUrl`", "`pages.about`", "invalid_calcom_url"]) {
         assert.ok(md.includes(text), `falta ${text}`);
       }
     });
