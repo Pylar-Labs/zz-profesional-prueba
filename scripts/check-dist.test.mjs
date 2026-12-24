@@ -150,3 +150,39 @@ describe("mensaje de WhatsApp del formulario", () => {
     assert.equal(text, "Hola Dra., quiero hacer una consulta\n\nNombre: Ana\nAsunto: Turno\nMensaje: Hola $& {details}");
   });
 });
+
+describe("check-dist: analítica", () => {
+  const data = { pages: { services: true }, analytics: { ga4Id: "G-ABC123" } };
+  const section = '<section data-cookie-consent data-ga4="G-ABC123"></section>';
+  const banner = `${section}<button data-cookie-preferences></button>`;
+  const inline = '<script type="module">s.src="https://www.googletagmanager.com/gtag/js"</script>';
+  const servicios = (extra) => page(`<section id="servicios"><h2>S</h2></section>${extra}`);
+
+  it("con analítica exige el aviso en cada página y rechaza etiquetas que carguen solas", () => {
+    const ok = run({ "": page(banner + inline), servicios: servicios(banner) }, data);
+    assert.equal(ok.code, 0, ok.out);
+    const missing = run({ "": page(banner), servicios: servicios("") }, data);
+    assert.equal(missing.code, 1);
+    assert.match(missing.out, /\[\/servicios\].*aviso de cookies/);
+    const noButton = run({ "": page(banner), servicios: servicios(section) }, data);
+    assert.equal(noButton.code, 1);
+    assert.match(noButton.out, /\[\/servicios\].*botón de preferencias/);
+    for (const tag of [
+      '<script src="https://www.googletagmanager.com/gtag/js?id=G-ABC123"></script>',
+      '<link rel="preconnect" href="https://connect.facebook.net">',
+      '<noscript><img src="https://www.facebook.com/tr?id=1"></noscript>',
+    ]) {
+      const r = run({ "": page(banner), servicios: servicios(banner + tag) }, data);
+      assert.equal(r.code, 1, tag);
+      assert.match(r.out, /antes de aceptar/);
+    }
+  });
+
+  it("sin analítica no queda rastro en ninguna página", () => {
+    for (const trace of [banner, "<button data-cookie-preferences></button>", inline]) {
+      const r = run({ "": page(""), servicios: servicios(trace) }, { pages: { services: true }, analytics: {} });
+      assert.equal(r.code, 1, trace);
+      assert.match(r.out, /sin analítica/);
+    }
+  });
+});

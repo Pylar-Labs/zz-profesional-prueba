@@ -1,0 +1,141 @@
+---
+// Aviso de cookies y carga de Google Analytics / Meta Pixel tras aceptar. El layout solo lo usa con analítica.
+import { siteConfig } from "@/content/site.config";
+import { CONSENT_TEXT } from "@/content/ui-text";
+
+const { analytics, language } = siteConfig;
+const text = CONSENT_TEXT[language];
+const message = analytics?.metaPixelId ? text.messageAds : text.message;
+const button =
+  "rounded-lg border-2 border-foreground bg-background px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+---
+
+<!-- A la izquierda del botón flotante de WhatsApp (right-24), para no taparlo. -->
+<section
+  data-cookie-consent
+  data-ga4={analytics?.ga4Id}
+  data-pixel={analytics?.metaPixelId}
+  aria-label={text.preferences}
+  tabindex="-1"
+  hidden
+  class="fixed bottom-4 left-4 right-24 z-40 max-h-[60vh] overflow-y-auto rounded-lg border border-foreground/40 bg-background p-4 text-foreground shadow-xl sm:right-auto sm:max-w-md"
+>
+  <p class="text-sm">{message}</p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <button type="button" data-choice="accepted" class={button}>{text.accept}</button>
+    <button type="button" data-choice="rejected" class={button}>{text.reject}</button>
+  </div>
+</section>
+
+<script>
+  import { CONSENT_KEY, cookieExpirations, readChoice, saveChoice, scriptUrls } from "@/lib/analytics";
+  import type { Choice } from "@/lib/analytics";
+
+  const banner = document.querySelector<HTMLElement>("[data-cookie-consent]")!;
+  const ids = { ga4Id: banner.dataset.ga4, metaPixelId: banner.dataset.pixel };
+  const storage = () => window.localStorage;
+  const w = window as any;
+  let loaded = false;
+  let opener: HTMLElement | null = null;
+
+  function addScript(src: string) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = src;
+    document.head.append(script);
+  }
+
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    const urls = scriptUrls("accepted", ids);
+    if (urls.ga4) {
+      w.dataLayer = w.dataLayer || [];
+      // gtag exige el objeto `arguments`, no una lista.
+      w.gtag = function () {
+        w.dataLayer.push(arguments);
+      };
+      w.gtag("js", new Date());
+      w.gtag("config", ids.ga4Id);
+      addScript(urls.ga4);
+    }
+    if (urls.meta) {
+      // Cola estándar del Pixel hasta que llega fbevents.js.
+      const fbq: any = (w.fbq = function () {
+        fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+      });
+      w._fbq = w._fbq || fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      fbq.queue = [];
+      fbq.disablePushState = true;
+      // Solo visitas: sin esto el Pixel también envía clics y metadatos por su cuenta.
+      fbq("set", "autoConfig", false, ids.metaPixelId);
+      fbq("init", ids.metaPixelId);
+      fbq("track", "PageView");
+      addScript(urls.meta);
+    }
+  }
+
+  function show(visible: boolean) {
+    banner.hidden = !visible;
+    // Hueco al final de la página para que el aviso no tape lo último.
+    document.body.style.paddingBottom = visible ? `${window.innerHeight - banner.getBoundingClientRect().top}px` : "";
+  }
+
+  function cut() {
+    // Que lo ya cargado no vuelva a escribir cookies ni a enviar nada antes de recargar.
+    if (ids.ga4Id) w[`ga-disable-${ids.ga4Id}`] = true;
+    w.fbq?.("consent", "revoke");
+    cookieExpirations(document.cookie, location.hostname).forEach((cookie) => (document.cookie = cookie));
+    location.reload();
+  }
+
+  // La elección puede haber cambiado en otra pestaña o mientras la página esperaba en el historial.
+  function sync() {
+    const choice = readChoice(storage);
+    if (loaded) {
+      if (choice !== "accepted") cut();
+      return;
+    }
+    show(choice === null);
+    if (choice === "accepted") load();
+  }
+
+  banner.querySelectorAll<HTMLElement>("[data-choice]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const choice = button.dataset.choice as Choice;
+      const wasAccepted = loaded || readChoice(storage) === "accepted";
+      saveChoice(storage, choice);
+      show(false);
+      if (choice === "rejected" && wasAccepted) return cut();
+      if (choice === "accepted") load();
+      // El foco vuelve al botón del pie o pasa al contenido; sin esto caería en `body`.
+      let target = opener;
+      if (!target) {
+        target = document.querySelector<HTMLElement>("main")!;
+        target.tabIndex = -1;
+      }
+      opener = null;
+      target.focus({ preventScroll: true });
+    }),
+  );
+
+  document.querySelectorAll<HTMLElement>("[data-cookie-preferences]").forEach((link) => {
+    link.hidden = false;
+    link.addEventListener("click", () => {
+      opener = link;
+      show(true);
+      banner.focus();
+    });
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === null || event.key === CONSENT_KEY) sync();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) sync();
+  });
+  sync();
+</script>

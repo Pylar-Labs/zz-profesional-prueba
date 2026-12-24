@@ -10,6 +10,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 
 - 2026-12-17: astro 7.4.12→7.5.2, @astrojs/react 7.1.10, vite 8.4.4 (avisos de seguridad 2 dic arreglados en 7.4.14). Verde: test:schema 929, typecheck 14, verify:ci 16 variantes, dist demo igual en contenido. Commit 7125c5d en rama `chore/astro-7.5`, PR #1 abierto (CI verde Node 22/24, sin merge). `npm audit`: 4 moderadas en `css-what` (fix = --force, mayor; no aplicado). template-landing igual: rama `chore/astro-7.5`, d87a447 (deps) + 1f36ea2 (tope test de pares 30→60 s), PR #16 (CI verde, sin merge); allí quedan cambios ajenos sin commitear en `.claude/`, `guard.mjs`, etc.
 - SEO (rama `feature/seo`, sin push): lógica en `src/lib/seo.ts`; dominio solo de `VERCEL_PROJECT_PRODUCTION_URL` (`astro.config.mjs`), sin él no hay canonical/og:url y `sitemap.xml` sale sin URLs. Test `scripts/seo.test.mjs` (dentro de `test:schema`). Contrato sin cambios.
+- Analítica (rama `feature/analitica` desde `feature/seo`, sin commit): contrato 1.1 con `analytics` {ga4Id, metaPixelId}; decisiones puras en `src/lib/analytics.ts`, aviso y carga en `CookieConsent.astro`, textos en `CONSENT_TEXT`. En `Layout.astro` las expresiones van pegadas a la etiqueta anterior para que sin analítica el `<body>` no cambie ni un byte. Los fixtures max* llevan `analytics`. Sin probar en navegador; la medición mejorada de GA4 (clics, scroll) se apaga en la propiedad, no en el código.
 
 ## Decisiones (y por qué)
 - Sin lint/formato, igual que la landing: no divergir ni sumar dependencias.

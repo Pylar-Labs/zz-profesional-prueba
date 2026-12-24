@@ -134,18 +134,18 @@ describe("RF-16: el error del idioma se suma a los demás en una lista", () => {
     const entry = schema.ERROR_CODES.find((e) => e.code === "unknown_language");
     assert.ok(entry && entry.meaning.length > 10);
   });
-  it("el informe es JSON puro y trae la versión 1.0", () => {
+  it("el informe es JSON puro y trae la versión 1.1", () => {
     const r = validateSite(withLanguage("fr"));
     assert.deepEqual(JSON.parse(JSON.stringify(r)), r);
-    assert.equal(r.schemaVersion, "1.0");
+    assert.equal(r.schemaVersion, "1.1");
   });
 });
 
 // ---------- RF-14: versión ----------
-describe("RF-14: contrato 1.0", () => {
-  it("la versión es 1.0 y el registro de cambios abre con ella", () => {
-    assert.equal(schema.SCHEMA_VERSION, "1.0");
-    assert.equal(schema.CHANGELOG[0].version, "1.0");
+describe("RF-14: contrato 1.1", () => {
+  it("la versión es 1.1 y el registro de cambios abre con ella", () => {
+    assert.equal(schema.SCHEMA_VERSION, "1.1");
+    assert.equal(schema.CHANGELOG[0].version, "1.1");
     assert.ok(schema.CHANGELOG[0].changes.length >= 1);
   });
 });
@@ -307,9 +307,9 @@ describe("RF-15: documentación del idioma", () => {
     assert.ok(json.properties.language.description?.length > 20);
     assert.ok(!json.required.includes("language"));
   });
-  it("el Markdown declara 1.0, el campo, el error y los valores por defecto de cada idioma", () => {
+  it("el Markdown declara 1.1, el campo, el error y los valores por defecto de cada idioma", () => {
     const md = doc("site-schema.md");
-    assert.ok(md.includes("Versión del contrato: 1.0"));
+    assert.ok(md.includes("Versión del contrato: 1.1"));
     assert.ok(md.includes("`language`"));
     assert.ok(md.includes("unknown_language"));
     for (const language of ["es", "en", "pt"]) {

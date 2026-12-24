@@ -261,10 +261,10 @@ describe("RF-7, RF-9: decimales por moneda y nada de redondeo", () => {
 });
 
 // ---------- RF-12, RF-13: contrato 2.3 y documentación ----------
-describe("RF-12, RF-13: contrato 1.0", () => {
-  it("la versión es 1.0 y el registro de cambios abre con ella", () => {
-    assert.equal(schema.SCHEMA_VERSION, "1.0");
-    assert.equal(schema.CHANGELOG[0].version, "1.0");
+describe("RF-12, RF-13: contrato 1.1", () => {
+  it("la versión es 1.1 y el registro de cambios abre con ella", () => {
+    assert.equal(schema.SCHEMA_VERSION, "1.1");
+    assert.equal(schema.CHANGELOG[0].version, "1.1");
   });
   it("el JSON Schema lista las nueve monedas y deja el campo opcional", () => {
     const json = JSON.parse(doc("site.schema.json"));
@@ -273,9 +273,9 @@ describe("RF-12, RF-13: contrato 1.0", () => {
     assert.ok(node.description?.length > 20);
     assert.ok(!(json.properties.productGridConfig.required ?? []).includes("currency"));
   });
-  it("el Markdown declara 1.0, el campo, los dos errores y la regla", () => {
+  it("el Markdown declara 1.1, el campo, los dos errores y la regla", () => {
     const md = doc("site-schema.md");
-    assert.ok(md.includes("Versión del contrato: 1.0"));
+    assert.ok(md.includes("Versión del contrato: 1.1"));
     assert.ok(md.includes("`productGridConfig.currency`"));
     assert.ok(md.includes("unknown_currency"));
     assert.ok(md.includes("price_currency_decimals"));
